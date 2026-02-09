@@ -1,0 +1,38 @@
+#include<stdio.h>
+struct student{
+    int rollno;
+    char name[50];
+    int marks[5];
+    int total;
+    float average;
+};
+int main(){
+    struct student s[3];
+    int i,j
+;
+for(i=0;i<3;i++){
+    printf("\nEnter details of student%d\n",i+1);
+    printf("Roll No:");
+    scanf("%d",&s[i].rollno);
+    printf("Name:");
+    scanf("%s",s[i].name);
+    s[i].total=0;
+    for(j=0;j<5;j++){
+        printf("Marks in subject %d:",j+1);
+        scanf("%d",&s[i].marks[j]);
+        s[i].total+=s[i].marks[j];
+    }
+    s[i].average=s[i].total/5.0;
+}
+printf("\n------------------------UNIVERSITY----------------------------------------\n");
+printf("Roll No\tName\t marks1\t marks2\t marks3\tmarks4\t marks5\t total\t average\n");
+printf("---------------------------------------------------------------------------------------\n");
+for(i=0;i<3;i++){
+    printf("%d\t%s",s[i].rollno,s[i].name);
+    for(j=0;j<5;j++){
+        printf("\t%d",s[i].marks[j]);
+    }
+    printf("\t%d\t%.2f\n",s[i].total,s[i].average);
+}
+return 0;
+}
